@@ -6,7 +6,6 @@ Hands-on Kubernetes training notebooks and architecture diagrams for learning an
 
 - `notebooks/`: step-by-step Kubernetes training notebooks (`01` to `14`)
 - `images/`: architecture and sequence diagrams used by notebooks
-- `k8s-demo/`: local runtime virtual environment (excluded from git)
 
 ## Getting Started
 
@@ -16,5 +15,4 @@ Hands-on Kubernetes training notebooks and architecture diagrams for learning an
 
 ## Notes
 
-- Local runtime folders are intentionally excluded from version control.
 - Notebook outputs may vary by cluster/environment.
