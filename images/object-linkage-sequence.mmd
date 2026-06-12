@@ -1,0 +1,12 @@
+flowchart TD
+  UserReq[Client Request] -->|1. HTTP request| Ingress[Ingress]
+  Ingress -->|2. Route rule match| Service[Service]
+  Service -->|3. Resolve backends| EndpointSlice[EndpointSlice]
+  EndpointSlice -->|4. Forward traffic| Pod1[Pod]
+  EndpointSlice -->|5. Forward traffic| Pod2[Pod]
+  Deployment[Deployment] -->|6. Desired replicas| ReplicaSet[ReplicaSet]
+  ReplicaSet -->|7. Create pod| Pod1
+  ReplicaSet -->|8. Create pod| Pod2
+  HPA[HorizontalPodAutoscaler] -->|9. Scale signal| Deployment
+  ConfigMap[ConfigMap] -->|10. Inject config| Pod1
+  Secret[Secret] -->|11. Inject secret| Pod1

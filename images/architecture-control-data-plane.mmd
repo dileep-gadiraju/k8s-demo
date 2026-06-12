@@ -1,0 +1,34 @@
+flowchart LR
+  User[User or CI] -->|1. Submit request| APIServer
+  subgraph CP[Control Plane]
+    APIServer[API Server]
+    ETCD[(etcd)]
+    Scheduler[Scheduler]
+    ControllerManager[Controller Manager]
+    APIServer -->|2. Persist desired state| ETCD
+    APIServer -->|3. Notify pending pod| Scheduler
+    APIServer -->|4. Reconcile loops| ControllerManager
+  end
+  subgraph DP[Data Plane - Worker Nodes]
+    subgraph N1[Node 1]
+      Kubelet1[kubelet]
+      Proxy1[kube-proxy]
+      Runtime1[Container Runtime]
+      PodA[Pod]
+    end
+    subgraph N2[Node 2]
+      Kubelet2[kubelet]
+      Proxy2[kube-proxy]
+      Runtime2[Container Runtime]
+      PodB[Pod]
+    end
+  end
+  Scheduler -->|5. Bind pod to node| APIServer
+  APIServer -->|6. Watch update| Kubelet1
+  APIServer -->|7. Watch update| Kubelet2
+  Kubelet1 -->|8. Start container| Runtime1
+  Kubelet2 -->|9. Start container| Runtime2
+  Runtime1 -->|10. Run workload| PodA
+  Runtime2 -->|11. Run workload| PodB
+  ControllerManager -->|12. Maintain desired replicas| PodA
+  ControllerManager -->|13. Maintain desired replicas| PodB

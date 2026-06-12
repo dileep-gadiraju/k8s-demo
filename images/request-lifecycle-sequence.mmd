@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant U as User
+  participant A as API Server
+  participant E as etcd
+  participant S as Scheduler
+  participant K as kubelet
+  U->>A: create Pod
+  A->>E: persist desired state
+  S->>A: bind Pod to node
+  A->>K: watch event
+  K->>A: status updates
