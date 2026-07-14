@@ -17,6 +17,7 @@ Delivery mode: hands-on, instructor-led, kind cluster
 12. 12-observability-troubleshooting.ipynb
 13. 13-helm-lifecycle.ipynb
 14. 14-capstone.ipynb
+15. 15-rolling-strategies.ipynb
 
 ## Team Facilitation Notes
 - Start each session with objectives and expected production outcomes.
